@@ -7,6 +7,10 @@ React 19 + Vite + Tailwind v4 + shadcn/ui, TanStack Query/Table, react-hook-form
     cp .env.example .env     # set VITE_BASE_URL, or leave it empty and run the backend on :3000 (dev proxy)
     npm run dev
 
+## Production deployment
+
+Build the frontend with `npm run build`. To host it with Phusion Passenger (for example, in Plesk), set the Node.js startup file to `server.cjs`, not `index.html`, and run `npm start` from the project directory. The server serves the generated `dist/` files; deploy/build that directory before starting the app. For static hosting, point the web root at `dist/` instead.
+
 All requests go to `${VITE_BASE_URL}/api/superadmin/...` (see `src/config/api.js`).
 
 ## Structure (same as Keeto)
