@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { Building2, Bus, UserRound, Users } from "lucide-react";
+import { Building2, Bus, UserCheck, UserRound, Users } from "lucide-react";
 import api from "@/api/axios";
 import PageTitle from "@/components/PageTitle";
 import LoadingSpinner from "@/components/LoadingSpinner";
@@ -59,10 +59,11 @@ export default function Dashboard() {
         <LoadingSpinner className="py-24" />
       ) : (
         <>
-          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
             <StatCard highlight label="Organizations" value={d.organizationNum} icon={Building2} />
             <StatCard label="Vehicles" value={d.vehicleNum} icon={Bus} />
             <StatCard label="Drivers" value={d.driverNum} icon={UserRound} />
+            <StatCard label="Parents" value={d.parentsNum} icon={UserCheck} />
             <StatCard label="Users" value={d.userNum} icon={Users} />
           </div>
 

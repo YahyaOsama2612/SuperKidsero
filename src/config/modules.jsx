@@ -12,6 +12,9 @@ import {
   Settings,
   UserCog,
   ShieldCheck,
+  Users,
+  Wallet,
+  CreditCard,
 } from "lucide-react";
 
 // Single registry for the Super Admin panel: drives the Home cards AND the sidebar.
@@ -32,7 +35,9 @@ export const modules = [
     items: [
       { title: "Organizations", url: "/organizations", icon: Building2, module: "organizations" },
       { title: "Organization Types", url: "/organization-types", icon: Tags, module: "organization-types" },
+      { title: "Parents", url: "/parents", icon: Users, module: "parents" },
       { title: "Invoices", url: "/invoices", icon: ReceiptText, module: "invoices" },
+      { title: "Payouts", url: "/payouts", icon: Wallet, module: "payouts" },
     ],
   },
   {
@@ -52,6 +57,7 @@ export const modules = [
     items: [
       { title: "Vehicle Types", url: "/vehicle-types", icon: Bus, module: "vehicle-types" },
       { title: "Plans", url: "/plans", icon: Briefcase, module: "plans" },
+      { title: "Parent Plans", url: "/parent-plans", icon: CreditCard, module: "parent-plans" },
       { title: "Invoice Settings", url: "/settings", icon: Settings, module: "settings" },
     ],
   },

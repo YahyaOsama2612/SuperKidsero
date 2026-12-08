@@ -25,6 +25,10 @@ import Role from "./Pages/Role/Role";
 import RoleAdd from "./Pages/Role/RoleAdd";
 import Admin from "./Pages/Admins/Admin";
 import AdminAdd from "./Pages/Admins/AdminAdd";
+import Parents from "./Pages/Parents/Parents";
+import ParentPlan from "./Pages/ParentPlan/ParentPlan";
+import ParentPlanAdd from "./Pages/ParentPlan/ParentPlanAdd";
+import Payouts from "./Pages/Payouts/Payouts";
 
 // list + add + edit routes for one resource
 const crud = (path, List, Add) => [
@@ -57,14 +61,23 @@ const router = createBrowserRouter([
       ...crud("organizations", Organization, OrganizationAdd),
       ...crud("organization-types", OrganizationType, OrganizationTypeAdd),
       {
+        path: "parents",
+        element: <Parents />,
+      },
+      {
         path: "invoices",
         element: <Invoices />,
+      },
+      {
+        path: "payouts",
+        element: <Payouts />,
       },
       ...crud("countries", Country, CountryAdd),
       ...crud("cities", City, CityAdd),
       ...crud("zones", Zone, ZoneAdd),
       ...crud("vehicle-types", VehicleType, VehicleTypeAdd),
       ...crud("plans", Plan, PlanAdd),
+      ...crud("parent-plans", ParentPlan, ParentPlanAdd),
       {
         path: "settings",
         element: <InvoiceSettings />,

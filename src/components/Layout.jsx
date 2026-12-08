@@ -5,9 +5,8 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { AppSidebar } from "./AppSidebar";
 import useSidebarStore from "@/store/useSidebarStore";
 import useAuthStore from "@/store/useAuthStore";
-import useLangStore from "@/store/useLangStore";
 import { APP_NAME, HAS_PROFILE } from "@/config/api";
-import { LogOut, ChevronLeft, UserCircle2, Languages } from "lucide-react";
+import { LogOut, ChevronLeft, UserCircle2 } from "lucide-react";
 
 import {
   DropdownMenu,
@@ -23,19 +22,16 @@ export default function Layout() {
   const setActiveModule = useSidebarStore((state) => state.setActiveModule);
   const user = useAuthStore((state) => state.user);
   const setLogout = useAuthStore((state) => state.setLogout);
-  const lang = useLangStore((state) => state.lang);
-  const toggleLang = useLangStore((state) => state.toggleLang);
 
   const location = useLocation();
   const navigate = useNavigate();
 
-  const role = lang === "ar" && user?.rolenameAr ? user.rolenameAr : user?.rolename;
+  const role = user?.rolename;
 
-  // Arabic switches the page direction (bilingual data, contract 0.9)
   useEffect(() => {
-    document.documentElement.lang = lang;
-    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-  }, [lang]);
+    document.documentElement.lang = "en";
+    document.documentElement.dir = "ltr";
+  }, []);
 
   // وظيفة الرجوع للخلف
   const handleBack = () => {
@@ -117,17 +113,8 @@ export default function Layout() {
                 </button>
               </div>
 
-              {/* Right Section: Language & Profile */}
+              {/* Right Section: Profile */}
               <div className="flex items-center gap-3">
-                <button
-                  onClick={toggleLang}
-                  className="flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-medium text-slate-600 hover:bg-accent hover:text-primary transition-colors"
-                  title="Switch language"
-                >
-                  <Languages size={18} />
-                  <span>{lang === "en" ? "العربية" : "English"}</span>
-                </button>
-
                 {/* Profile Dropdown */}
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>

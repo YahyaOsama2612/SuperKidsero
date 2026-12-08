@@ -6,6 +6,7 @@ import LoadingSpinner from "@/components/LoadingSpinner";
 import { Label } from "@/components/ui/label";
 import { FieldError } from "@/components/FormEffects";
 import { LatLngInput, PointsEditor } from "@/components/ZoneEditors";
+import ZoneMap from "@/components/ZoneMap";
 import { useRecord } from "@/hooks/useRecord";
 import { useOptions } from "@/hooks/useOptions";
 import { onlyKeys, toFormValues } from "@/lib/payload";
@@ -53,9 +54,10 @@ const ZoneAdd = () => {
       }}
       onSuccessAction={() => window.history.back()}
     >
-      {(form) =>
-        zoneType === "circle" ? (
-          <div className="space-y-2">
+      {(form) => {
+        const radius = form.watch("coverageAreaRadius");
+        return zoneType === "circle" ? (
+          <div className="space-y-3">
             <Label>Centre point <span className="text-destructive">*</span></Label>
             <Controller
               name="centerOfCoverageArea"
@@ -63,6 +65,12 @@ const ZoneAdd = () => {
               rules={{ validate: (v) => filled(v) || "Enter the centre latitude and longitude" }}
               render={({ field, fieldState }) => (
                 <>
+                  <ZoneMap
+                    mode="circle"
+                    center={field.value}
+                    radius={radius}
+                    onCenterChange={field.onChange}
+                  />
                   <LatLngInput value={field.value} onChange={field.onChange} />
                   <FieldError error={fieldState.error} />
                 </>
@@ -70,7 +78,7 @@ const ZoneAdd = () => {
             />
           </div>
         ) : zoneType === "polygon" ? (
-          <div className="space-y-2">
+          <div className="space-y-3">
             <Label>Polygon points <span className="text-destructive">*</span></Label>
             <Controller
               name="points"
@@ -82,14 +90,19 @@ const ZoneAdd = () => {
               }}
               render={({ field, fieldState }) => (
                 <>
+                  <ZoneMap
+                    mode="polygon"
+                    points={field.value}
+                    onPointsChange={field.onChange}
+                  />
                   <PointsEditor value={field.value} onChange={field.onChange} />
                   <FieldError error={fieldState.error} />
                 </>
               )}
             />
           </div>
-        ) : null
-      }
+        ) : null;
+      }}
     </AddPage>
   );
 };

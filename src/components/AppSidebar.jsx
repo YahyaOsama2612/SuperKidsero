@@ -12,7 +12,6 @@ import {
 import { Link, useLocation } from "react-router-dom";
 import useSidebarStore from "@/store/useSidebarStore";
 import useAuthStore from "@/store/useAuthStore";
-import useLangStore from "@/store/useLangStore";
 import { hasModulePermission } from "@/lib/permissions";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -20,7 +19,6 @@ import { HelpCircle, Home } from "lucide-react";
 
 export function AppSidebar() {
   const { open } = useSidebar();
-  const lang = useLangStore((s) => s.lang);
   const location = useLocation();
   const activeModule = useSidebarStore((s) => s.activeModule);
   const setActiveModule = useSidebarStore((s) => s.setActiveModule);
@@ -37,7 +35,7 @@ export function AppSidebar() {
   if (!activeModule) return null;
 
   return (
-    <Sidebar variant="sidebar" collapsible="icon" side={lang === "ar" ? "right" : "left"}>
+    <Sidebar variant="sidebar" collapsible="icon" side="left">
       <SidebarHeader className="flex justify-center py-5">
         <Button
           onClick={() => {
