@@ -29,6 +29,9 @@ import Parents from "./Pages/Parents/Parents";
 import ParentPlan from "./Pages/ParentPlan/ParentPlan";
 import ParentPlanAdd from "./Pages/ParentPlan/ParentPlanAdd";
 import Payouts from "./Pages/Payouts/Payouts";
+import PaymentMethod from "./Pages/PaymentMethod/PaymentMethod";
+import PaymentMethodAdd from "./Pages/PaymentMethod/PaymentMethodAdd";
+import ParentPayments from "./Pages/ParentPayments/ParentPayments";
 
 // list + add + edit routes for one resource
 const crud = (path, List, Add) => [
@@ -72,12 +75,17 @@ const router = createBrowserRouter([
         path: "payouts",
         element: <Payouts />,
       },
+      {
+        path: "parent-payments",
+        element: <ParentPayments />,
+      },
       ...crud("countries", Country, CountryAdd),
       ...crud("cities", City, CityAdd),
       ...crud("zones", Zone, ZoneAdd),
       ...crud("vehicle-types", VehicleType, VehicleTypeAdd),
       ...crud("plans", Plan, PlanAdd),
       ...crud("parent-plans", ParentPlan, ParentPlanAdd),
+      ...crud("payment-methods", PaymentMethod, PaymentMethodAdd),
       {
         path: "settings",
         element: <InvoiceSettings />,

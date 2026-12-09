@@ -11,9 +11,24 @@ import { STATUS_OPTIONS } from "@/config/options";
 import { API } from "@/config/api";
 
 const filtersConfig = [
-  { key: "status", label: "All statuses", type: "select", options: STATUS_OPTIONS },
-  { key: "cityId", label: "All cities", type: "select", endpoint: `${API}/city` },
-  { key: "orgTypeId", label: "All types", type: "select", endpoint: `${API}/organization/type` },
+  {
+    key: "status",
+    label: "All statuses",
+    type: "select",
+    options: STATUS_OPTIONS,
+  },
+  {
+    key: "cityId",
+    label: "All cities",
+    type: "select",
+    endpoint: `${API}/city`,
+  },
+  {
+    key: "orgTypeId",
+    label: "All types",
+    type: "select",
+    endpoint: `${API}/organization/type`,
+  },
 ];
 
 export default function Organization() {
@@ -21,14 +36,38 @@ export default function Organization() {
   const pick = usePick();
   const perms = usePermissions("organizations");
   const [filters, setFilters] = useState({});
-  const list = usePaginatedList("organizations", `${API}/organization`, filters);
+  const list = usePaginatedList(
+    "organizations",
+    `${API}/organization`,
+    filters,
+  );
 
   const columns = [
-    { id: "logo", header: "", cell: ({ row }) => <ImageCell src={row.original.logo} /> },
-    { id: "name", header: "Name", cell: ({ row }) => pick(row.original, "name") },
+    {
+      id: "name",
+      header: "Name",
+      cell: ({ row }) => pick(row.original, "name"),
+    },
     { accessorKey: "email", header: "Email" },
-    { id: "city", header: "City", cell: ({ row }) => pick(row.original, "cityName") || "–" },
-    { id: "type", header: "Type", cell: ({ row }) => pick(row.original, "orgTypeName") || "–" },
+    {
+      id: "city",
+      header: "City",
+      cell: ({ row }) => pick(row.original, "cityName") || "–",
+    },
+    {
+      id: "type",
+      header: "Type",
+      cell: ({ row }) => pick(row.original, "orgTypeName") || "–",
+    },
+    // planName/planNameAr are null on organizations created before v1.4
+    {
+      id: "plan",
+      header: "Plan",
+      cell: ({ row }) =>
+        pick(row.original, "planName") || (
+          <span className="text-amber-600 text-xs">No plan</span>
+        ),
+    },
     {
       id: "status",
       header: "Status",
@@ -42,7 +81,11 @@ export default function Organization() {
 
   return (
     <div className="container mx-auto py-10 space-y-6">
-      <TableFilters filters={filtersConfig} value={filters} onChange={setFilters} />
+      <TableFilters
+        filters={filtersConfig}
+        value={filters}
+        onChange={setFilters}
+      />
       <GenericDataTable
         title="Organizations"
         columns={columns}
@@ -51,7 +94,11 @@ export default function Organization() {
         actions={perms.edit || perms.del}
         deleteApiUrl={perms.del ? `${API}/organization` : undefined}
         onAdd={perms.add ? () => navigate("/organizations/add") : undefined}
-        onEdit={perms.edit ? (row) => navigate(`/organizations/edit/${row.id}`) : undefined}
+        onEdit={
+          perms.edit
+            ? (row) => navigate(`/organizations/edit/${row.id}`)
+            : undefined
+        }
       />
     </div>
   );

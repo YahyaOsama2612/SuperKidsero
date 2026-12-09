@@ -15,6 +15,8 @@ import {
   Users,
   Wallet,
   CreditCard,
+  Landmark,
+  BadgeDollarSign,
 } from "lucide-react";
 
 // Single registry for the Super Admin panel: drives the Home cards AND the sidebar.
@@ -38,6 +40,7 @@ export const modules = [
       { title: "Parents", url: "/parents", icon: Users, module: "parents" },
       { title: "Invoices", url: "/invoices", icon: ReceiptText, module: "invoices" },
       { title: "Payouts", url: "/payouts", icon: Wallet, module: "payouts" },
+      { title: "Parent Payments", url: "/parent-payments", icon: BadgeDollarSign, module: "parent-payments" },
     ],
   },
   {
@@ -58,6 +61,7 @@ export const modules = [
       { title: "Vehicle Types", url: "/vehicle-types", icon: Bus, module: "vehicle-types" },
       { title: "Plans", url: "/plans", icon: Briefcase, module: "plans" },
       { title: "Parent Plans", url: "/parent-plans", icon: CreditCard, module: "parent-plans" },
+      { title: "Payment Methods", url: "/payment-methods", icon: Landmark, module: "payment-methods" },
       { title: "Invoice Settings", url: "/settings", icon: Settings, module: "settings" },
     ],
   },

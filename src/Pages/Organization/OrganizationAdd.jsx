@@ -14,7 +14,7 @@ import { API } from "@/config/api";
 const KEYS = [
   "name", "nameAr", "email", "phone", "password", "address", "addressAr",
   "countryId", "cityId", "orgTypeId", "status", "logo", "orgCollectCash",
-  "cuttingDate", "dueDuration", "collectDate",
+  "cuttingDate", "dueDuration", "collectDate", "planId",
 ];
 // blank = use the global invoice settings
 const NULLABLE = ["cuttingDate", "dueDuration", "collectDate"];
@@ -33,6 +33,8 @@ const OrganizationAdd = () => {
     enabled: !!countryId,
   });
   const { options: orgTypes } = useOptions(`${API}/organization/type`);
+  // contract 10: school plan dropdown (id, name, nameAr only)
+  const { options: plans } = useOptions(`${API}/plan/select`);
 
   const fields = [
     { name: "name", label: "Name (English)", required: true },
@@ -48,6 +50,8 @@ const OrganizationAdd = () => {
     },
     { name: "cityId", label: "City", type: "select", required: true, options: cities },
     { name: "orgTypeId", label: "Organization type", type: "select", required: true, options: orgTypes },
+    // required on create; on edit it sets or changes the plan (older orgs have none)
+    { name: "planId", label: "School plan", type: "select", requiredOnCreate: true, options: plans },
     { name: "status", label: "Status", type: "select", required: true, options: STATUS_OPTIONS },
     { name: "logo", label: "Logo", type: "file", accept: "image/jpeg,image/png", maxSizeMB: 5 },
     { name: "orgCollectCash", label: "Organization collects cash itself", type: "switch" },
@@ -57,7 +61,7 @@ const OrganizationAdd = () => {
   ];
 
   const initialData = record
-    ? toFormValues(record, { ids: ["countryId", "cityId", "orgTypeId"] })
+    ? toFormValues(record, { ids: ["countryId", "cityId", "orgTypeId", "planId"] })
     : { status: "active", orgCollectCash: false };
 
   if (isFetching) return <LoadingSpinner />;
