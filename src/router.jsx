@@ -32,6 +32,8 @@ import Payouts from "./Pages/Payouts/Payouts";
 import PaymentMethod from "./Pages/PaymentMethod/PaymentMethod";
 import PaymentMethodAdd from "./Pages/PaymentMethod/PaymentMethodAdd";
 import ParentPayments from "./Pages/ParentPayments/ParentPayments";
+import Students from "./Pages/Students/Students";
+import Subscribers from "./Pages/Subscribers/Subscribers";
 
 // list + add + edit routes for one resource
 const crud = (path, List, Add) => [
@@ -66,6 +68,14 @@ const router = createBrowserRouter([
       {
         path: "parents",
         element: <Parents />,
+      },
+      {
+        path: "students",
+        element: <Students />,
+      },
+      {
+        path: "subscribers",
+        element: <Subscribers />,
       },
       {
         path: "invoices",

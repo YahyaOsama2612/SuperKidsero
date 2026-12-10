@@ -1,8 +1,17 @@
 import { useState } from "react";
+import { Eye } from "lucide-react";
 import GenericDataTable from "@/components/GenericDataTable";
 import TableFilters from "@/components/TableFilters";
 import ImageCell from "@/components/ImageCell";
 import StatusBadge from "@/components/StatusBadge";
+import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { usePaginatedList } from "@/hooks/usePaginatedList";
 import { API } from "@/config/api";
 
@@ -21,6 +30,7 @@ const filtersConfig = [
 // Read-only parents list (contract 5.2)
 export default function Parents() {
   const [filters, setFilters] = useState({});
+  const [childrenParent, setChildrenParent] = useState(null);
   const list = usePaginatedList("parents", `${API}/parents`, filters);
 
   const columns = [
@@ -36,23 +46,26 @@ export default function Parents() {
       ),
     },
     {
+      id: "wallet",
+      header: "Wallet balance",
+      cell: ({ row }) => row.original.wallet?.amount ?? "–",
+    },
+    {
       id: "children",
       header: "Children",
       cell: ({ row }) => {
         const kids = row.original.children || [];
-        if (!kids.length) return <span className="text-slate-400">–</span>;
         return (
-          <div className="space-y-1">
-            {kids.map((c) => (
-              <div key={c.id} className="text-xs">
-                <span className="font-medium text-slate-700">{c.name}</span>{" "}
-                <span className="font-mono text-slate-400">({c.studentCode})</span>
-                {c.organizationName && (
-                  <span className="text-slate-500"> · {c.organizationName}</span>
-                )}
-              </div>
-            ))}
-          </div>
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            aria-label={`View children of ${row.original.name}`}
+            onClick={() => setChildrenParent(row.original)}
+          >
+            <Eye className="h-4 w-4" />
+            View ({kids.length})
+          </Button>
         );
       },
     },
@@ -90,6 +103,50 @@ export default function Parents() {
         queryKey="parents"
         actions={false}
       />
+      <Dialog
+        open={!!childrenParent}
+        onOpenChange={(open) => {
+          if (!open) setChildrenParent(null);
+        }}
+      >
+        <DialogContent className="max-h-[85vh] overflow-y-auto sm:max-w-lg">
+          <DialogHeader>
+            <DialogTitle>Children of {childrenParent?.name}</DialogTitle>
+            <DialogDescription>
+              Child names, wallet balances, and organizations.
+            </DialogDescription>
+          </DialogHeader>
+          {childrenParent?.children?.length ? (
+            <div className="space-y-3">
+              {childrenParent.children.map((child) => (
+                <div
+                  key={child.id}
+                  className="flex items-start justify-between gap-4 rounded-xl border border-border/60 p-4"
+                >
+                  <div className="min-w-0">
+                    <p className="font-medium">{child.name}</p>
+                    {child.organizationName && (
+                      <p className="mt-1 truncate text-sm text-muted-foreground">
+                        {child.organizationName}
+                      </p>
+                    )}
+                  </div>
+                  <div className="shrink-0 text-right">
+                    <p className="text-xs text-muted-foreground">Wallet balance</p>
+                    <p className="mt-1 font-semibold">
+                      {child.walletBalance ?? "–"}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <p className="py-6 text-center text-sm text-muted-foreground">
+              No children listed for this parent.
+            </p>
+          )}
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

@@ -17,6 +17,8 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import PageTitle from "@/components/PageTitle";
 import { usePaginatedList } from "@/hooks/usePaginatedList";
 import { usePermissions } from "@/hooks/usePermissions";
 import { errorMessage } from "@/lib/errors";
@@ -33,7 +35,6 @@ const STATUS_TONE = {
 };
 
 const filtersConfig = [
-  { key: "status", label: "All statuses", type: "select", options: PARENT_PAYMENT_STATUSES },
   { key: "type", label: "All method types", type: "select", options: PAYMENT_METHOD_TYPES },
 ];
 
@@ -44,10 +45,12 @@ const formatDate = (d) => (d ? new Date(d).toLocaleString() : "–");
 export default function ParentPayments() {
   const queryClient = useQueryClient();
   const perms = usePermissions("parent-payments");
-  const [filters, setFilters] = useState({});
+  const [status, setStatus] = useState("pending");
+  const [type, setType] = useState("");
   const [rejectTarget, setRejectTarget] = useState(null);
   const [rejectReason, setRejectReason] = useState("");
 
+  const filters = { status: status === "all" ? "" : status, type };
   const list = usePaginatedList("parent-payments", `${API}/parent-payments`, filters);
 
   const refresh = () => queryClient.invalidateQueries({ queryKey: ["parent-payments"] });
@@ -207,9 +210,33 @@ export default function ParentPayments() {
 
   return (
     <div className="container mx-auto py-10 space-y-6">
-      <TableFilters filters={filtersConfig} value={filters} onChange={setFilters} />
+      <PageTitle title="Parent Payments" />
+      <Tabs value={status} onValueChange={setStatus}>
+        <TabsList
+          variant="line"
+          className="w-full justify-start overflow-x-auto"
+        >
+          <TabsTrigger value="all" className="min-w-max flex-none px-3">
+            All
+          </TabsTrigger>
+          {PARENT_PAYMENT_STATUSES.map((option) => (
+            <TabsTrigger
+              key={option.value}
+              value={option.value}
+              className="min-w-max flex-none px-3"
+            >
+              {option.label}
+            </TabsTrigger>
+          ))}
+        </TabsList>
+      </Tabs>
+      <TableFilters
+        filters={filtersConfig}
+        value={{ type }}
+        onChange={(value) => setType(value.type || "")}
+      />
       <GenericDataTable
-        title="Parent Payments"
+        title={null}
         columns={columns}
         {...list.tableProps}
         queryKey="parent-payments"

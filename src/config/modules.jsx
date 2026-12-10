@@ -13,6 +13,8 @@ import {
   UserCog,
   ShieldCheck,
   Users,
+  GraduationCap,
+  BadgeCheck,
   Wallet,
   CreditCard,
   Landmark,
@@ -38,6 +40,8 @@ export const modules = [
       { title: "Organizations", url: "/organizations", icon: Building2, module: "organizations" },
       { title: "Organization Types", url: "/organization-types", icon: Tags, module: "organization-types" },
       { title: "Parents", url: "/parents", icon: Users, module: "parents" },
+      { title: "Students", url: "/students", icon: GraduationCap, module: "students" },
+      { title: "Subscribers", url: "/subscribers", icon: BadgeCheck, module: "subscribers" },
       { title: "Invoices", url: "/invoices", icon: ReceiptText, module: "invoices" },
       { title: "Payouts", url: "/payouts", icon: Wallet, module: "payouts" },
       { title: "Parent Payments", url: "/parent-payments", icon: BadgeDollarSign, module: "parent-payments" },
@@ -54,8 +58,8 @@ export const modules = [
     ],
   },
   {
-    name: "Catalog",
-    key: "catalog",
+    name: "Settings",
+    key: "settings",
     icon: Package,
     items: [
       { title: "Vehicle Types", url: "/vehicle-types", icon: Bus, module: "vehicle-types" },

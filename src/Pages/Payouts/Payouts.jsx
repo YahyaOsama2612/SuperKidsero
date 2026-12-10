@@ -17,6 +17,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { usePaginatedList } from "@/hooks/usePaginatedList";
 import { usePermissions } from "@/hooks/usePermissions";
 import { errorMessage } from "@/lib/errors";
@@ -30,16 +31,6 @@ const STATUS_TONE = {
 
 const filtersConfig = [
   {
-    key: "status",
-    label: "All statuses",
-    type: "select",
-    options: [
-      { value: "pending", label: "Pending" },
-      { value: "approved", label: "Approved" },
-      { value: "rejected", label: "Rejected" },
-    ],
-  },
-  {
     key: "organizationId",
     label: "All organizations",
     type: "select",
@@ -51,10 +42,12 @@ const filtersConfig = [
 export default function Payouts() {
   const queryClient = useQueryClient();
   const perms = usePermissions("payouts");
-  const [filters, setFilters] = useState({});
+  const [status, setStatus] = useState("pending");
+  const [organizationId, setOrganizationId] = useState("");
   const [rejectTarget, setRejectTarget] = useState(null);
   const [rejectReason, setRejectReason] = useState("");
 
+  const filters = { status, organizationId };
   const list = usePaginatedList("payouts", `${API}/payouts`, filters);
 
   const approveMutation = useMutation({
@@ -196,7 +189,18 @@ export default function Payouts() {
 
   return (
     <div className="container mx-auto py-10 space-y-6">
-      <TableFilters filters={filtersConfig} value={filters} onChange={setFilters} />
+      <Tabs value={status} onValueChange={setStatus}>
+        <TabsList className="grid h-11 w-full grid-cols-3 sm:w-[min(100%,32rem)]">
+          <TabsTrigger value="pending">Pending</TabsTrigger>
+          <TabsTrigger value="approved">Approved</TabsTrigger>
+          <TabsTrigger value="rejected">Rejected</TabsTrigger>
+        </TabsList>
+      </Tabs>
+      <TableFilters
+        filters={filtersConfig}
+        value={{ organizationId }}
+        onChange={(value) => setOrganizationId(value.organizationId || "")}
+      />
       <GenericDataTable
         title="Payout Requests"
         columns={columns}

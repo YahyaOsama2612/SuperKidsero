@@ -4,8 +4,10 @@ import GenericDataTable from "@/components/GenericDataTable";
 import TableFilters from "@/components/TableFilters";
 import StatusBadge from "@/components/StatusBadge";
 import ImageCell from "@/components/ImageCell";
+import { Switch } from "@/components/ui/switch";
 import { usePaginatedList } from "@/hooks/usePaginatedList";
 import { usePermissions } from "@/hooks/usePermissions";
+import { useUpdate } from "@/hooks/useUpdate";
 import { PAYMENT_METHOD_TYPES, ACTIVE_FILTER_OPTIONS } from "@/config/options";
 import { API } from "@/config/api";
 
@@ -19,6 +21,7 @@ export default function PaymentMethod() {
   const navigate = useNavigate();
   const perms = usePermissions("payment-methods");
   const [filters, setFilters] = useState({});
+  const update = useUpdate(`${API}/payment-methods`, "payment-methods");
   const list = usePaginatedList("payment-methods", `${API}/payment-methods`, filters);
 
   const columns = [
@@ -65,9 +68,24 @@ export default function PaymentMethod() {
       id: "isActive",
       header: "Status",
       cell: ({ row }) => (
-        <StatusBadge tone={row.original.isActive ? "green" : "gray"}>
-          {row.original.isActive ? "active" : "inactive"}
-        </StatusBadge>
+        <div className="flex items-center justify-center gap-2">
+          {perms.edit && (
+            <Switch
+              checked={!!row.original.isActive}
+              disabled={update.isPending}
+              aria-label={`Set ${row.original.name} ${row.original.isActive ? "inactive" : "active"}`}
+              onCheckedChange={(isActive) =>
+                update.mutate({
+                  id: row.original.id,
+                  payload: { isActive },
+                })
+              }
+            />
+          )}
+          <StatusBadge tone={row.original.isActive ? "green" : "gray"}>
+            {row.original.isActive ? "active" : "inactive"}
+          </StatusBadge>
+        </div>
       ),
     },
   ];
